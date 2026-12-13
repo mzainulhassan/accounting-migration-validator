@@ -1,0 +1,19 @@
+Account Code,Account Name,Debit,Credit
+1000,Cash on hand,12500.00,0.00
+1010,Bank - Emirates NBD,485620.50,0.00
+1100,Accounts receivable,214850.75,0.00
+1200,Inventory,153200.00,0.00
+1500,Equipment,95000.00,0.00
+1590,Accumulated depreciation,0.00,31200.00
+2000,Accounts payable,0.00,128400.30
+2100,VAT output payable,0.00,18600.25
+2200,Accrued expenses,0.00,24100.00
+3000,Share capital,0.00,300000.00
+3100,Retained earnings,0.00,247300.00
+4000,Sales,0.00,984000.00
+5000,Cost of goods sold,521000.00,0.00
+6000,Salaries,248000.00,0.00
+6100,Rent,72000.00,0.00
+6900,Depreciation,15600.00,0.00
+9999,Suspense,0.00,98621.10
+1105,Accounts receivable - migrated,250.00,0.00
