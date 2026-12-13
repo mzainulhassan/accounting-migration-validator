@@ -1,5 +1,5 @@
 {
-  "name": "migration-check",
+  "name": "ledgertieout",
   "private": true,
   "version": "0.1.0",
   "description": "Browser-only reconciliation of an old and a new accounting export after a migration: missing, extra and duplicate records, changed amounts, totals. Nothing is uploaded.",

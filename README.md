@@ -1,4 +1,4 @@
-# Migration check
+# Ledger Tie-Out
 
 Moved to a new accounting system? **Compare an export from the old system with the same export from the new one.**
 Finds records that went missing, records that appeared from nowhere, duplicates, changed amounts, changed names and dates,

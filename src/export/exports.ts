@@ -42,9 +42,9 @@ export function reportHtml(r: Result, cfg: Config, files: { old: string; new: st
     })
     .join("");
   const opts = cfg.opts;
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Migration check report</title>
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ledger Tie-Out report</title>
 <style>body{font-family:system-ui,sans-serif;margin:0;color:#1b2430;background:#f6f7f9}main{max-width:1000px;margin:0 auto;padding:24px 16px}table{border-collapse:collapse;width:100%;background:#fff;margin:8px 0 16px;font-size:.9rem}th,td{border:1px solid #dde2e8;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f0f3f7}.num{text-align:right;font-variant-numeric:tabular-nums}.bridge{max-width:520px}.strong td{font-weight:700;background:#f6f9fd}.muted{color:#5d6b7c}.note{background:#fff6e0;border:1px solid #f0d9a0;border-radius:8px;padding:10px 12px;margin:12px 0}</style></head>
-<body><main><h1>Migration check report</h1>
+<body><main><h1>Ledger Tie-Out report</h1>
 <p class="muted">Generated ${esc(now.toISOString().slice(0, 10))}. Old file: <b>${esc(files.old)}</b> (${r.oldRows} rows). New file: <b>${esc(files.new)}</b> (${r.newRows} rows).</p>
 <div class="note">${esc(DISCLAIMER)}</div>
 <h2>Summary</h2>

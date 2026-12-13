@@ -77,7 +77,7 @@ export function ResultsStep({ result, config, oldName, newName, onSetup, onStart
 
       <div className="row">
         <button onClick={() => download("migration-differences.csv", differencesCsv(result, config), "text/csv;charset=utf-8")}>Download all findings (.csv)</button>
-        <button className="secondary" onClick={() => download("migration-check-report.html", reportHtml(result, config, { old: oldName, new: newName }), "text/html;charset=utf-8")}>Download report (.html)</button>
+        <button className="secondary" onClick={() => download("ledgertieout-report.html", reportHtml(result, config, { old: oldName, new: newName }), "text/html;charset=utf-8")}>Download report (.html)</button>
       </div>
 
       <div className="tabs" role="tablist">

@@ -64,7 +64,7 @@ export function App() {
   return (
     <div className="page">
       <header className="top">
-        <h1>Migration check</h1>
+        <h1>Ledger Tie-Out</h1>
         <p className="lede">
           Moved to a new accounting system? Compare an export from the old system with the same export from the new one. Finds
           missing, extra and duplicated records, changed amounts and totals that do not add up. Runs in your browser, nothing is uploaded.
