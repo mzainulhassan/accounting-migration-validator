@@ -1,0 +1,32 @@
+:root {
+  --font: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --num-font: var(--mono);
+  --bg: #f4f0e6;
+  --surface: #fdfbf5;
+  --surface-2: #efeadb;
+  --ink: #1a2232;
+  --muted: #5a6071;
+  --line: #e1dac6;
+  --line-strong: #c9c1a8;
+  --accent: #263f6b;
+  --accent-soft: #e0e6f1;
+  --primary: #1a2232;
+  --primary-hover: #2c3750;
+  --primary-ink: #fdfbf5;
+  --side-bg: #ebe5d3;
+  --side-ink: #1a2232;
+  --side-muted: #646a78;
+  --side-line: #d7cfb7;
+  --side-hover: rgba(26, 34, 50, 0.06);
+  --side-active-bg: #fdfbf5;
+  --side-active-ink: #263f6b;
+  --mark-bg: #263f6b;
+  --mark-ink: #fdfbf5;
+  --bad: #b3261e; --bad-bg: #fbeae8;
+  --warn: #86520a; --warn-bg: #f8edd5;
+  --good: #1d7443; --good-bg: #e2f2e8;
+  color-scheme: light;
+}
+.stat b, td.num, .num { font-family: var(--mono); font-weight: 500; letter-spacing: -0.03em; }
+.stat b { font-size: 1.6rem; }

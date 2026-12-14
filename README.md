@@ -2,6 +2,8 @@
 
 **Live demo:** https://mzainulhassan.github.io/accounting-migration-validator/
 
+![Comparison of an old and a new export](docs/02-results.png)
+
 Moved to a new accounting system? **Compare an export from the old system with the same export from the new one.**
 Finds records that went missing, records that appeared from nowhere, duplicates, changed amounts, changed names and dates,
 and shows exactly how the old total turns into the new total, to the cent.

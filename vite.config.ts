@@ -29,6 +29,7 @@ function csp(): Plugin {
 // base "./" lets the built site work on GitHub Pages or any sub-path.
 export default defineConfig({
   base: "./",
+  build: { assetsInlineLimit: 0 }, // keep fonts as files so the CSP can stay "self" only
   plugins: [react(), csp()],
   test: { environment: "node", include: ["tests/**/*.test.ts"] },
 });

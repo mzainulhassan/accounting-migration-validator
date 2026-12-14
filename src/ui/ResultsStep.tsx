@@ -32,13 +32,18 @@ export function ResultsStep({ result, config, oldName, newName, onSetup, onStart
   const sameTotals = result.totals.every((t) => t.diff === 0);
 
   return (
-    <section className="card">
-      <div className="row toolbar">
-        <strong>{oldName}</strong> <span className="muted">compared with</span> <strong>{newName}</strong>
-        <span className="spacer" />
+    <>
+    <div className="page-head with-actions">
+      <div>
+        <h2>{total === 0 && sameTotals ? "No differences found" : `${total} finding${total === 1 ? "" : "s"}`}</h2>
+        <p><strong>{oldName}</strong> compared with <strong>{newName}</strong></p>
+      </div>
+      <div className="head-actions">
         <button className="secondary" onClick={onSetup}>Change setup</button>
         <button className="secondary" onClick={onStart}>Start over</button>
       </div>
+    </div>
+    <section className="card">
 
       <div className="stats">
         <div className="stat"><b>{result.oldRows}</b><span>rows in old file</span></div>
@@ -119,5 +124,6 @@ export function ResultsStep({ result, config, oldName, newName, onSetup, onStart
         )}
       </div>
     </section>
+    </>
   );
 }

@@ -8,6 +8,7 @@ import { parseCsvText } from "./parsers/parseFile";
 import { SetupStep } from "./ui/SetupStep";
 import { ResultsStep } from "./ui/ResultsStep";
 import { StartStep, type Loaded } from "./ui/StartStep";
+import { Shell, type Step } from "./ui/Shell";
 
 type Stage = "start" | "setup" | "results";
 
@@ -61,18 +62,24 @@ export function App() {
     }
   };
 
-  return (
-    <div className="page">
-      <header className="top">
-        <h1>Accounting Migration Validator</h1>
-        <p className="lede">
-          Moved to a new accounting system? Compare an export from the old system with the same export from the new one. Finds
-          missing, extra and duplicated records, changed amounts and totals that do not add up. Runs in your browser, nothing is uploaded.
-        </p>
-        <div className="notice"><strong>Compares the two files you give it, nothing more.</strong> {DISCLAIMER}</div>
-      </header>
+  const at = stage === "start" ? 0 : stage === "setup" ? 1 : 2;
+  const labels = ["Choose the exports", "Set up the comparison", "Review the findings"];
+  const steps: Step[] = labels.map((label, i) => ({ label, state: i < at ? "done" : i === at ? "current" : "todo" }));
 
-      {error && <p className="error-text" role="alert">{error}</p>}
+  return (
+    <Shell
+      name="Migration Validator"
+      mark="MV"
+      tagline="Old export against new export"
+      steps={steps}
+      title={labels[at]}
+      notice="Compares the two files you give it, nothing more. It is not an audit."
+      sourcesTitle="What this tool does and does not do"
+      sources={<p>{DISCLAIMER}</p>}
+      repoUrl={CONFIG.repoUrl}
+      contact={CONFIG.contact.href ? { href: CONFIG.contact.href, label: CONFIG.contact.label } : undefined}
+    >
+      {error && <p className="notice error-text" role="alert">{error}</p>}
       {stage === "start" && (
         <StartStep oldFile={oldFile} newFile={newFile} preset={preset} onOld={setOld} onNew={setNew} onPreset={setPreset} onContinue={goSetup} onDemo={(a, b, p) => void demo(a, b, p)} />
       )}
@@ -82,10 +89,6 @@ export function App() {
       {stage === "results" && oldFile && newFile && config && result && (
         <ResultsStep result={result} config={config} oldName={oldFile.name} newName={newFile.name} onSetup={() => setStage("setup")} onStart={() => { setStage("start"); setResult(null); setOld(null); setNew(null); }} />
       )}
-
-      <footer className="foot">
-        {CONFIG.repoUrl && <a href={CONFIG.repoUrl}>Source code</a>} {CONFIG.contact.href && <a href={CONFIG.contact.href}>{CONFIG.contact.label}</a>}
-      </footer>
-    </div>
+    </Shell>
   );
 }

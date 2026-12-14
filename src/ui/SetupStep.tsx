@@ -36,12 +36,15 @@ export function SetupStep({ oldName, newName, oldT, newT, preset, config, onChan
   };
 
   return (
-    <section className="card">
-      <h2>2. Tell it what to compare</h2>
-      <p className="muted">
+    <>
+    <div className="page-head">
+      <h2>Tell it what to compare</h2>
+      <p>
         Old: <strong>{oldName}</strong> ({oldT.rows.length} rows). New: <strong>{newName}</strong> ({newT.rows.length} rows). The columns were
         guessed from the data. Check them, they decide the result.
       </p>
+    </div>
+    <section className="card">
       <div className="row">
         <select value={presetId} onChange={(e) => setPresetId(e.target.value)} aria-label="Report type">
           {PRESETS.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
@@ -54,7 +57,7 @@ export function SetupStep({ oldName, newName, oldT, newT, preset, config, onChan
       {config.oldKey.map((_, i) => (
         <div className="pairrow" key={i}>
           <ColSelect label={`Old key column ${i + 1}`} headers={oldT.headers} value={config.oldKey[i]} onChange={(v) => set({ oldKey: config.oldKey.map((x, j) => (j === i ? v : x)) })} />
-          <span aria-hidden>↔</span>
+          <span aria-hidden className="muted">to</span>
           <ColSelect label={`New key column ${i + 1}`} headers={newT.headers} value={config.newKey[i]} onChange={(v) => set({ newKey: config.newKey.map((x, j) => (j === i ? v : x)) })} />
           {config.oldKey.length > 1 && <button className="secondary" onClick={() => set({ oldKey: config.oldKey.filter((_, j) => j !== i), newKey: config.newKey.filter((_, j) => j !== i) })}>Remove</button>}
         </div>
@@ -66,7 +69,7 @@ export function SetupStep({ oldName, newName, oldT, newT, preset, config, onChan
       {config.amounts.map((a, i) => (
         <div className="pairrow" key={i}>
           <ColSelect label={`Old amount column ${i + 1}`} headers={oldT.headers} value={a.old} onChange={(v) => set({ amounts: config.amounts.map((x, j) => (j === i ? { ...x, old: v, label: x.label || v } : x)) })} />
-          <span aria-hidden>↔</span>
+          <span aria-hidden className="muted">to</span>
           <ColSelect label={`New amount column ${i + 1}`} headers={newT.headers} value={a.new} onChange={(v) => set({ amounts: config.amounts.map((x, j) => (j === i ? { ...x, new: v } : x)) })} />
           <input aria-label={`Name for amount ${i + 1}`} value={a.label} onChange={(e) => set({ amounts: config.amounts.map((x, j) => (j === i ? { ...x, label: e.target.value } : x)) })} />
           <button className="secondary" onClick={() => set({ amounts: config.amounts.filter((_, j) => j !== i) })}>Remove</button>
@@ -78,7 +81,7 @@ export function SetupStep({ oldName, newName, oldT, newT, preset, config, onChan
       {config.texts.map((t, i) => (
         <div className="pairrow" key={i}>
           <ColSelect label={`Old text column ${i + 1}`} headers={oldT.headers} value={t.old} onChange={(v) => set({ texts: config.texts.map((x, j) => (j === i ? { ...x, old: v, label: x.label || v } : x)) })} />
-          <span aria-hidden>↔</span>
+          <span aria-hidden className="muted">to</span>
           <ColSelect label={`New text column ${i + 1}`} headers={newT.headers} value={t.new} onChange={(v) => set({ texts: config.texts.map((x, j) => (j === i ? { ...x, new: v } : x)) })} />
           <select aria-label={`Kind of column ${i + 1}`} value={t.kind} onChange={(e) => set({ texts: config.texts.map((x, j) => (j === i ? { ...x, kind: e.target.value as "text" | "date" } : x)) })}>
             <option value="text">Text</option>
@@ -109,11 +112,13 @@ export function SetupStep({ oldName, newName, oldT, newT, preset, config, onChan
         </label>
       </div>
 
-      <div className="row">
+      <div className="actions">
         <button className="secondary" onClick={onBack}>Back</button>
-        <button disabled={!ready} onClick={onRun}>Compare</button>
         {!ready && <span className="muted small">Choose a column for every row, or remove the empty row.</span>}
+        <span className="spacer" />
+        <button disabled={!ready} onClick={onRun}>Compare</button>
       </div>
     </section>
+    </>
   );
 }
