@@ -37,8 +37,8 @@ code { font-family: var(--mono); font-size: 0.84em; background: var(--surface-2)
 .mark.small { width: 30px; height: 30px; border-radius: 8px; font-size: 0.72rem; display: none; }
 .side-nav { display: grid; gap: 2px; }
 .side-link { display: flex; align-items: center; justify-content: flex-start; gap: 10px; width: 100%; padding: 9px 10px; border: 0; border-radius: 9px; background: transparent; color: var(--side-ink); font: inherit; font-size: 0.9rem; text-align: left; text-decoration: none; cursor: pointer; transition: background 0.12s; }
-.side-link:hover { background: var(--side-hover); }
-.side-link.active { background: var(--side-active-bg); color: var(--side-active-ink); font-weight: 600; }
+.side-link:hover, button.side-link:hover:not(:disabled) { background: var(--side-hover); border-color: transparent; color: var(--side-ink); }
+.side-link.active, button.side-link.active:hover:not(:disabled) { background: var(--side-active-bg); color: var(--side-active-ink); font-weight: 600; }
 .side-link .icon { color: var(--side-muted); }
 .side-link.active .icon { color: var(--side-active-ink); }
 .steps { list-style: none; margin: 0; padding: 0 4px; display: grid; gap: 2px; position: relative; }
